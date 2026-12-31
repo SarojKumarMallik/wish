@@ -957,12 +957,6 @@ body,
   color: #120d04;
 }
 
-.dock-btn.music-on {
-  color: #fde047;
-  border-color: rgba(250, 204, 21, 0.5);
-  background: rgba(250, 204, 21, 0.15);
-}
-
 .dock-timeline {
   flex: 1;
   min-width: 0;
