@@ -215,13 +215,9 @@ export default function GiftIntroPage({ opening, onOpenGift }) {
 
       {/* Hero Content Column inside the Arch */}
       <div className="royal-center-stage">
-        <div className="royal-welcome-label">WELCOME TO</div>
+        <div className="royal-welcome-label">Something Confidential</div>
 
-        <div className="royal-year-row">
-          <LaurelWreath side="left" />
-          <h1 className="royal-year-hero">2027</h1>
-          <LaurelWreath side="right" />
-        </div>
+        <p className="royal-conf-subtitle">An exciting surprise awaits you...</p>
 
         {/* Stepped golden pedestal + Red velvet gift box + swirling golden orbit */}
         <div
@@ -229,7 +225,7 @@ export default function GiftIntroPage({ opening, onOpenGift }) {
           onClick={onOpenGift}
           role="button"
           tabIndex={0}
-          aria-label="Open your gift"
+          aria-label="Unlock the Mystery"
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') onOpenGift();
           }}
@@ -294,7 +290,7 @@ export default function GiftIntroPage({ opening, onOpenGift }) {
           onClick={onOpenGift}
         >
           <span className="plaque-glow" aria-hidden="true" />
-          <span className="plaque-text">Open Your Gift</span>
+          <span className="plaque-text">Unlock the Mystery</span>
         </button>
       </div>
     </main>

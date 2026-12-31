@@ -128,8 +128,13 @@ body,
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes revealShowcase {
@@ -138,6 +143,7 @@ body,
     transform: scale(0.94) translateY(16px);
     filter: blur(8px);
   }
+
   100% {
     opacity: 1;
     transform: scale(1) translateY(0);
@@ -239,10 +245,33 @@ body,
   border-style: solid;
 }
 
-.luxury-frame-corners .tl { top: 0; left: 0; border-width: 1.5px 0 0 1.5px; border-top-left-radius: 6px; }
-.luxury-frame-corners .tr { top: 0; right: 0; border-width: 1.5px 1.5px 0 0; border-top-right-radius: 6px; }
-.luxury-frame-corners .bl { bottom: 0; left: 0; border-width: 0 0 1.5px 1.5px; border-bottom-left-radius: 6px; }
-.luxury-frame-corners .br { bottom: 0; right: 0; border-width: 0 1.5px 1.5px 0; border-bottom-right-radius: 6px; }
+.luxury-frame-corners .tl {
+  top: 0;
+  left: 0;
+  border-width: 1.5px 0 0 1.5px;
+  border-top-left-radius: 6px;
+}
+
+.luxury-frame-corners .tr {
+  top: 0;
+  right: 0;
+  border-width: 1.5px 1.5px 0 0;
+  border-top-right-radius: 6px;
+}
+
+.luxury-frame-corners .bl {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 1.5px 1.5px;
+  border-bottom-left-radius: 6px;
+}
+
+.luxury-frame-corners .br {
+  bottom: 0;
+  right: 0;
+  border-width: 0 1.5px 1.5px 0;
+  border-bottom-right-radius: 6px;
+}
 
 /* Subtle bottom gold script caption on the portrait side */
 .portrait-overlay-caption {
@@ -317,14 +346,12 @@ body,
   letter-spacing: 0.18em;
   padding-left: 0.18em;
   line-height: 1;
-  background: linear-gradient(
-    115deg,
-    #b45309 0%,
-    #fde68a 26%,
-    #fffdf2 48%,
-    #f59e0b 72%,
-    #fef08a 100%
-  );
+  background: linear-gradient(115deg,
+      #b45309 0%,
+      #fde68a 26%,
+      #fffdf2 48%,
+      #f59e0b 72%,
+      #fef08a 100%);
   background-size: 220% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -336,12 +363,10 @@ body,
 .ny-year-ornament {
   width: 58%;
   height: 1.5px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(253, 224, 71, 0.85),
-    transparent
-  );
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(253, 224, 71, 0.85),
+      transparent);
 }
 
 /* Gold Ornament Divider */
@@ -395,12 +420,10 @@ body,
   width: min(460px, 85vw);
   height: min(460px, 85vw);
   border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(253, 224, 71, 0.16) 0%,
-    rgba(225, 29, 72, 0.12) 38%,
-    rgba(0, 0, 0, 0) 70%
-  );
+  background: radial-gradient(circle,
+      rgba(253, 224, 71, 0.16) 0%,
+      rgba(225, 29, 72, 0.12) 38%,
+      rgba(0, 0, 0, 0) 70%);
   pointer-events: none;
   animation: spotlightBreath 4s ease-in-out infinite;
 }
@@ -624,12 +647,10 @@ body,
   width: 90%;
   padding: 20px 16px;
   border-radius: 22px;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(6, 8, 20, 0.46) 0%,
-    rgba(6, 8, 20, 0.14) 68%,
-    rgba(6, 8, 20, 0) 100%
-  );
+  background: radial-gradient(ellipse at center,
+      rgba(6, 8, 20, 0.46) 0%,
+      rgba(6, 8, 20, 0.14) 68%,
+      rgba(6, 8, 20, 0) 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -977,12 +998,10 @@ body,
   width: 100%;
   height: 5px;
   border-radius: 999px;
-  background: linear-gradient(
-    90deg,
-    #f59e0b 0%,
-    #fde047 var(--progress, 0%),
-    rgba(255, 255, 255, 0.18) var(--progress, 0%)
-  );
+  background: linear-gradient(90deg,
+      #f59e0b 0%,
+      #fde047 var(--progress, 0%),
+      rgba(255, 255, 255, 0.18) var(--progress, 0%));
   outline: none;
   cursor: pointer;
 }
@@ -1302,27 +1321,69 @@ body,
 
 /* ---------- Animations ---------- */
 @keyframes spotlightBreath {
-  0%, 100% { transform: scale(0.95); opacity: 0.78; }
-  50% { transform: scale(1.08); opacity: 1; }
+
+  0%,
+  100% {
+    transform: scale(0.95);
+    opacity: 0.78;
+  }
+
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
 }
 
 @keyframes pulseDot {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(0.65); opacity: 0.45; }
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(0.65);
+    opacity: 0.45;
+  }
 }
 
 @keyframes goldShimmer {
-  0% { background-position: 0% center; }
-  100% { background-position: 220% center; }
+  0% {
+    background-position: 0% center;
+  }
+
+  100% {
+    background-position: 220% center;
+  }
 }
 
 @keyframes giftWiggle {
-  0%, 100% { transform: rotate(0deg) scale(1); }
-  15% { transform: rotate(-5deg) scale(1.03); }
-  30% { transform: rotate(5deg) scale(1.04); }
-  45% { transform: rotate(-3deg) scale(1.02); }
-  60% { transform: rotate(3deg) scale(1.01); }
-  75% { transform: rotate(0deg) scale(1); }
+
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+
+  15% {
+    transform: rotate(-5deg) scale(1.03);
+  }
+
+  30% {
+    transform: rotate(5deg) scale(1.04);
+  }
+
+  45% {
+    transform: rotate(-3deg) scale(1.02);
+  }
+
+  60% {
+    transform: rotate(3deg) scale(1.01);
+  }
+
+  75% {
+    transform: rotate(0deg) scale(1);
+  }
 }
 
 @keyframes greetingEnter {
@@ -1331,6 +1392,7 @@ body,
     filter: blur(12px);
     transform: translateY(28px) scale(0.96);
   }
+
   100% {
     opacity: 1;
     filter: blur(0px);
@@ -1344,6 +1406,7 @@ body,
     filter: blur(0px);
     transform: translateY(0) scale(1);
   }
+
   100% {
     opacity: 0;
     filter: blur(10px);
@@ -1503,23 +1566,29 @@ body,
   .stage-frame {
     border-radius: 20px;
   }
+
   .mode-wish .wish-frame {
     border-radius: 16px;
   }
+
   .playback-dock {
     padding: 7px 10px;
     gap: 8px;
   }
+
   .ny-open-cta {
     font-size: 10.5px;
     padding: 9px 18px;
   }
+
   .ny-open-note {
     font-size: 9.5px;
   }
+
   .luxury-frame-corners {
     inset: 10px;
   }
+
   .luxury-frame-corners .corner {
     width: 16px;
     height: 16px;
@@ -1534,6 +1603,7 @@ body,
     gap: 0;
     padding: 0;
   }
+
   .mode-both .wish-frame::after {
     top: 0;
     left: auto;
@@ -1542,13 +1612,16 @@ body,
     width: 1px;
     height: auto;
   }
+
   .gift-intro-screen .gift-box-wrap {
     width: 112px;
     height: 104px;
   }
+
   .gift-intro-screen .ny-year {
     font-size: 2.2rem;
   }
+
   .studio-panel {
     top: calc(56px + var(--safe-top));
     bottom: calc(66px + var(--safe-bottom));
@@ -1591,13 +1664,11 @@ body,
   z-index: 6;
   pointer-events: none;
   background:
-    repeating-linear-gradient(
-      118deg,
+    repeating-linear-gradient(118deg,
       #4a0415 0px,
       #7f0d27 18px,
       #9f1239 30px,
-      #520619 46px
-    );
+      #520619 46px);
   box-shadow: 0 18px 46px rgba(0, 0, 0, 0.72), inset 0 -6px 0 #d97706, inset 0 -9px 0 #fef08a;
 }
 
@@ -1612,13 +1683,11 @@ body,
   border-radius: 0 0 0 100%;
   transform: rotate(4deg);
   background:
-    repeating-linear-gradient(
-      -118deg,
+    repeating-linear-gradient(-118deg,
       #4a0415 0px,
       #7f0d27 18px,
       #9f1239 30px,
-      #520619 46px
-    );
+      #520619 46px);
 }
 
 /* Hanging Ornate Brass Lanterns */
@@ -1654,21 +1723,53 @@ body,
   pointer-events: none;
 }
 
-.hanging-lantern.far-left { left: 4%; }
-.hanging-lantern.far-left .lantern-chain { height: 22vh; }
-.hanging-lantern.far-left .lantern-svg { width: clamp(44px, 6.2vw, 84px); }
+.hanging-lantern.far-left {
+  left: 4%;
+}
 
-.hanging-lantern.mid-left { left: 12%; }
-.hanging-lantern.mid-left .lantern-chain { height: 15vh; }
-.hanging-lantern.mid-left .lantern-svg { width: clamp(32px, 4.4vw, 58px); }
+.hanging-lantern.far-left .lantern-chain {
+  height: 22vh;
+}
 
-.hanging-lantern.mid-right { right: 12%; }
-.hanging-lantern.mid-right .lantern-chain { height: 15vh; }
-.hanging-lantern.mid-right .lantern-svg { width: clamp(32px, 4.4vw, 58px); }
+.hanging-lantern.far-left .lantern-svg {
+  width: clamp(44px, 6.2vw, 84px);
+}
 
-.hanging-lantern.far-right { right: 4%; }
-.hanging-lantern.far-right .lantern-chain { height: 22vh; }
-.hanging-lantern.far-right .lantern-svg { width: clamp(44px, 6.2vw, 84px); }
+.hanging-lantern.mid-left {
+  left: 12%;
+}
+
+.hanging-lantern.mid-left .lantern-chain {
+  height: 15vh;
+}
+
+.hanging-lantern.mid-left .lantern-svg {
+  width: clamp(32px, 4.4vw, 58px);
+}
+
+.hanging-lantern.mid-right {
+  right: 12%;
+}
+
+.hanging-lantern.mid-right .lantern-chain {
+  height: 15vh;
+}
+
+.hanging-lantern.mid-right .lantern-svg {
+  width: clamp(32px, 4.4vw, 58px);
+}
+
+.hanging-lantern.far-right {
+  right: 4%;
+}
+
+.hanging-lantern.far-right .lantern-chain {
+  height: 22vh;
+}
+
+.hanging-lantern.far-right .lantern-svg {
+  width: clamp(44px, 6.2vw, 84px);
+}
 
 /* Center Grand Golden Arch — generous frame around the entire stage */
 .royal-arch-wrap {
@@ -1719,10 +1820,29 @@ body,
   animation: pulseDot 2.2s ease-in-out infinite;
 }
 
-.arch-sparkle.s1 { top: 18%; left: 11%; animation-delay: 0s; }
-.arch-sparkle.s2 { top: 18%; right: 11%; animation-delay: 0.7s; }
-.arch-sparkle.s3 { top: 52%; left: -1%; animation-delay: 1.3s; }
-.arch-sparkle.s4 { top: 52%; right: -1%; animation-delay: 1.9s; }
+.arch-sparkle.s1 {
+  top: 18%;
+  left: 11%;
+  animation-delay: 0s;
+}
+
+.arch-sparkle.s2 {
+  top: 18%;
+  right: 11%;
+  animation-delay: 0.7s;
+}
+
+.arch-sparkle.s3 {
+  top: 52%;
+  left: -1%;
+  animation-delay: 1.3s;
+}
+
+.arch-sparkle.s4 {
+  top: 52%;
+  right: -1%;
+  animation-delay: 1.9s;
+}
 
 /* Reflective Floor + Golden Mandala Ring */
 .royal-floor {
@@ -1775,8 +1895,13 @@ body,
   pointer-events: none;
 }
 
-.royal-diya.diya-left { left: clamp(4%, 8vw, 10%); }
-.royal-diya.diya-right { right: clamp(4%, 8vw, 10%); }
+.royal-diya.diya-left {
+  left: clamp(4%, 8vw, 10%);
+}
+
+.royal-diya.diya-right {
+  right: clamp(4%, 8vw, 10%);
+}
 
 .diya-svg {
   width: 100%;
@@ -1805,7 +1930,6 @@ body,
   background: radial-gradient(circle, rgba(253, 224, 71, 0.35), transparent 70%);
 }
 
-/* Center Content Column — cleanly inside the arch with clear sky above WELCOME TO */
 .royal-center-stage {
   position: relative;
   z-index: 8;
@@ -1814,20 +1938,36 @@ body,
   align-items: center;
   justify-content: center;
   gap: 0;
-  padding: 5vh 16px 2vh;
+  padding: 2vh 24px;
   text-align: center;
-  margin-top: 2vh;
+  margin-top: 1.5vh;
+  max-width: min(640px, 90vw);
 }
 
 .royal-welcome-label {
   font-family: var(--font-royal);
-  font-size: clamp(0.82rem, 1.8vh, 1.18rem);
+  font-size: clamp(1.2rem, 3.1vh, 2.15rem);
   font-weight: 700;
-  letter-spacing: 0.42em;
-  padding-left: 0.42em;
-  color: #fffdf2;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85), 0 0 18px rgba(245, 158, 11, 0.55);
-  margin-bottom: clamp(6px, 1vh, 10px);
+  letter-spacing: 0.14em;
+  padding-left: 0.14em;
+  line-height: 1.22;
+  background: linear-gradient(180deg, #fffdf2 0%, #fef08a 42%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 4px 18px rgba(245, 158, 11, 0.5));
+  margin-bottom: clamp(8px, 1.4vh, 14px);
+}
+
+.royal-conf-subtitle {
+  margin-top: 0;
+  margin-bottom: clamp(46px, 7.6vh, 66px);
+  font-family: var(--font-display);
+  font-size: clamp(0.84rem, 1.7vh, 1.06rem);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: rgba(254, 243, 199, 0.92);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
 }
 
 .royal-year-row {
@@ -1845,14 +1985,12 @@ body,
   letter-spacing: 0.08em;
   padding-left: 0.08em;
   line-height: 0.94;
-  background: linear-gradient(
-    180deg,
-    #fffdf2 0%,
-    #fef08a 28%,
-    #f59e0b 58%,
-    #fde047 82%,
-    #b45309 100%
-  );
+  background: linear-gradient(180deg,
+      #fffdf2 0%,
+      #fef08a 28%,
+      #f59e0b 58%,
+      #fde047 82%,
+      #b45309 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -1887,12 +2025,10 @@ body,
   width: clamp(240px, 38vh, 400px);
   height: clamp(240px, 38vh, 400px);
   border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(254, 240, 138, 0.42) 0%,
-    rgba(245, 158, 11, 0.14) 36%,
-    transparent 68%
-  );
+  background: radial-gradient(circle,
+      rgba(254, 240, 138, 0.42) 0%,
+      rgba(245, 158, 11, 0.14) 36%,
+      transparent 68%);
   pointer-events: none;
   animation: spotlightBreath 3.8s ease-in-out infinite;
 }
@@ -1974,10 +2110,41 @@ body,
   box-shadow: 0 0 14px rgba(250, 204, 21, 0.55);
 }
 
-.rbow-loop.l1 { width: 40px; height: 28px; left: 4px; top: 4px; transform: rotate(-16deg); }
-.rbow-loop.l2 { width: 28px; height: 20px; left: 16px; top: 10px; border-color: #f59e0b; transform: rotate(-8deg); }
-.rbow-loop.r1 { width: 40px; height: 28px; right: 4px; top: 4px; border-radius: 50% 50% 50% 0; transform: rotate(16deg); }
-.rbow-loop.r2 { width: 28px; height: 20px; right: 16px; top: 10px; border-radius: 50% 50% 50% 0; border-color: #f59e0b; transform: rotate(8deg); }
+.rbow-loop.l1 {
+  width: 40px;
+  height: 28px;
+  left: 4px;
+  top: 4px;
+  transform: rotate(-16deg);
+}
+
+.rbow-loop.l2 {
+  width: 28px;
+  height: 20px;
+  left: 16px;
+  top: 10px;
+  border-color: #f59e0b;
+  transform: rotate(-8deg);
+}
+
+.rbow-loop.r1 {
+  width: 40px;
+  height: 28px;
+  right: 4px;
+  top: 4px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(16deg);
+}
+
+.rbow-loop.r2 {
+  width: 28px;
+  height: 20px;
+  right: 16px;
+  top: 10px;
+  border-radius: 50% 50% 50% 0;
+  border-color: #f59e0b;
+  transform: rotate(8deg);
+}
 
 .rbow-knot {
   width: 18px;
@@ -2058,7 +2225,7 @@ body,
 /* Ornate Dark-Velvet & Gold Plaque CTA: "Open Your Gift" */
 .royal-open-plaque {
   position: relative;
-  margin-top: clamp(10px, 1.8vh, 18px);
+  margin-top: clamp(16px, 2.8vh, 24px);
   padding: clamp(11px, 1.7vh, 15px) clamp(34px, 5vw, 56px);
   border-radius: 999px;
   background: linear-gradient(180deg, #2d0914 0%, #160409 100%);
@@ -2092,10 +2259,13 @@ body,
 }
 
 @keyframes orbitFloat {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translate(-50%, -50%) scale(1) rotate(-1deg);
     opacity: 0.92;
   }
+
   50% {
     transform: translate(-50%, -53%) scale(1.03) rotate(1.5deg);
     opacity: 1;
@@ -2103,34 +2273,569 @@ body,
 }
 
 @keyframes lanternSway {
-  0%, 100% { transform: rotate(-2.5deg); }
-  50% { transform: rotate(2.5deg); }
+
+  0%,
+  100% {
+    transform: rotate(-2.5deg);
+  }
+
+  50% {
+    transform: rotate(2.5deg);
+  }
 }
 
 @keyframes diyaFlicker {
-  0% { transform: scaleY(0.94) scaleX(0.98) rotate(-2deg); opacity: 0.9; }
-  100% { transform: scaleY(1.08) scaleX(1.03) rotate(2deg); opacity: 1; }
+  0% {
+    transform: scaleY(0.94) scaleX(0.98) rotate(-2deg);
+    opacity: 0.9;
+  }
+
+  100% {
+    transform: scaleY(1.08) scaleX(1.03) rotate(2deg);
+    opacity: 1;
+  }
 }
 
 @keyframes orbitShimmer {
-  0% { transform: translate(-50%, -50%) rotate(-12deg) rotateZ(0deg); }
-  100% { transform: translate(-50%, -50%) rotate(-12deg) rotateZ(360deg); }
+  0% {
+    transform: translate(-50%, -50%) rotate(-12deg) rotateZ(0deg);
+  }
+
+  100% {
+    transform: translate(-50%, -50%) rotate(-12deg) rotateZ(360deg);
+  }
 }
 
 /* Mobile responsiveness for Royal Intro Page */
 @media (max-width: 720px) {
+
   .hanging-lantern.mid-left,
   .hanging-lantern.mid-right {
     display: none;
   }
+
   .hanging-lantern.far-left .lantern-chain,
   .hanging-lantern.far-right .lantern-chain {
-    height: 14vh;
+    height: 11vh;
   }
+
   .royal-curtain {
-    width: 140px;
-    height: 130px;
+    width: 120px;
+    height: 110px;
   }
-  .royal-diya.diya-left { left: 4%; bottom: 8%; }
-  .royal-diya.diya-right { right: 4%; bottom: 8%; }
+
+  .royal-arch-wrap {
+    width: 92vw;
+    height: 92vw;
+    top: 47%;
+  }
+
+  .arch-sparkle.s1,
+  .arch-sparkle.s2 {
+    display: none;
+  }
+
+  .royal-center-stage {
+    padding: 0 28px;
+    margin-top: 2vh;
+    max-width: 86vw;
+  }
+
+  .royal-welcome-label {
+    font-size: clamp(1rem, 4.4vw, 1.32rem);
+    letter-spacing: 0.09em;
+    padding-left: 0.09em;
+    margin-bottom: 6px;
+  }
+
+  .royal-conf-subtitle {
+    font-size: clamp(0.68rem, 3vw, 0.8rem);
+    letter-spacing: 0.03em;
+    margin-bottom: 32px;
+    max-width: 68vw;
+    line-height: 1.35;
+  }
+
+  .royal-gift-box {
+    width: 118px;
+    height: 102px;
+  }
+
+  .royal-bow {
+    width: 74px;
+    height: 28px;
+    top: -23px;
+  }
+
+  .rbow-loop.l1,
+  .rbow-loop.r1 {
+    width: 32px;
+    height: 22px;
+    border-width: 5px;
+  }
+
+  .rbow-loop.l2,
+  .rbow-loop.r2 {
+    width: 22px;
+    height: 16px;
+    border-width: 4px;
+  }
+
+  .rbow-knot {
+    width: 14px;
+    height: 14px;
+  }
+
+  .gift-orbit-svg {
+    width: 220px;
+  }
+
+  .pedestal-tier.t1 {
+    width: 168px;
+    height: 14px;
+  }
+
+  .pedestal-tier.t2 {
+    width: 204px;
+    height: 16px;
+  }
+
+  .royal-open-plaque {
+    margin-top: 22px;
+    padding: 10px 28px;
+  }
+
+  .plaque-text {
+    font-size: clamp(1.55rem, 6.4vw, 1.95rem);
+  }
+
+  .royal-diya.diya-left {
+    left: 4%;
+    bottom: 6%;
+  }
+
+  .royal-diya.diya-right {
+    right: 4%;
+    bottom: 6%;
+  }
+}
+
+
+/* =====================================================================
+   RIGHT-SIDE NEW YEAR 2027 WISHES & GOALS GLASS CARD
+   ===================================================================== */
+.ny-wish-card-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 46%;
+  bottom: auto;
+  z-index: 6;
+  display: flex;
+  justify-content: center;
+  padding: 0 clamp(14px, 3vw, 32px);
+  pointer-events: none;
+  animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ny-wish-card {
+  width: 100%;
+  max-width: 520px;
+  padding: clamp(16px, 2.4vh, 24px) clamp(18px, 2.8vw, 28px);
+  border-radius: 22px;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 10, 22, 0.72) 0%,
+    rgba(5, 6, 15, 0.86) 100%
+  );
+  border: 1px solid rgba(253, 224, 71, 0.28);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  box-shadow:
+    0 20px 52px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(255, 246, 201, 0.24);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(9px, 1.4vh, 13px);
+}
+
+.wish-card-heading {
+  font-family: var(--font-royal);
+  font-size: clamp(0.95rem, 2.1vh, 1.32rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  background: linear-gradient(90deg, #fef08a, #fffdf2, #f59e0b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.wish-card-lead {
+  font-size: clamp(0.78rem, 1.5vh, 0.92rem);
+  line-height: 1.48;
+  color: rgba(248, 247, 242, 0.86);
+}
+
+.wish-goals-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(6px, 1vh, 9px);
+  margin: 2px 0;
+}
+
+.wish-goal-chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: clamp(6px, 1vh, 9px) 10px;
+  border-radius: 12px;
+  background: rgba(253, 224, 71, 0.08);
+  border: 1px solid rgba(253, 224, 71, 0.26);
+  font-size: clamp(0.7rem, 1.35vh, 0.82rem);
+  font-weight: 500;
+  color: #fef3c7;
+  letter-spacing: 0.01em;
+}
+
+.wish-goal-star {
+  color: #fde047;
+  font-size: 10px;
+  flex-shrink: 0;
+  text-shadow: 0 0 8px rgba(253, 224, 71, 0.8);
+}
+
+.wish-card-footer {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(0.76rem, 1.48vh, 0.9rem);
+  line-height: 1.45;
+  color: rgba(254, 240, 138, 0.9);
+}
+
+@media (max-width: 860px) {
+  .mode-both .ny-wish-card-wrap {
+    bottom: 10px;
+    padding: 0 12px;
+  }
+  .mode-both .ny-wish-card {
+    padding: 10px 12px;
+    border-radius: 16px;
+    gap: 6px;
+  }
+  .mode-both .wish-card-heading {
+    font-size: 0.82rem;
+  }
+  .mode-both .wish-card-lead {
+    font-size: 0.68rem;
+  }
+  .mode-both .wish-goal-chip {
+    padding: 5px 6px;
+    font-size: 0.64rem;
+    border-radius: 9px;
+  }
+  .mode-both .wish-card-footer {
+    font-size: 0.66rem;
+  }
+}
+
+
+/* =====================================================================
+   RIGHT-SIDE NEW YEAR 2027 WISHES & GOALS GLASS CARD
+   ===================================================================== */
+.ny-wish-card-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 46%;
+  bottom: auto;
+  z-index: 6;
+  display: flex;
+  justify-content: center;
+  padding: 0 clamp(14px, 3vw, 32px);
+  pointer-events: none;
+  animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ny-wish-card {
+  width: 100%;
+  max-width: 520px;
+  padding: clamp(16px, 2.4vh, 24px) clamp(18px, 2.8vw, 28px);
+  border-radius: 22px;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 10, 22, 0.72) 0%,
+    rgba(5, 6, 15, 0.86) 100%
+  );
+  border: 1px solid rgba(253, 224, 71, 0.28);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  box-shadow:
+    0 20px 52px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(255, 246, 201, 0.24);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(9px, 1.4vh, 13px);
+}
+
+.wish-card-heading {
+  font-family: var(--font-royal);
+  font-size: clamp(0.95rem, 2.1vh, 1.32rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  background: linear-gradient(90deg, #fef08a, #fffdf2, #f59e0b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.wish-card-lead {
+  font-size: clamp(0.78rem, 1.5vh, 0.92rem);
+  line-height: 1.48;
+  color: rgba(248, 247, 242, 0.86);
+}
+
+.wish-goals-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(6px, 1vh, 9px);
+  margin: 2px 0;
+}
+
+.wish-goal-chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: clamp(6px, 1vh, 9px) 10px;
+  border-radius: 12px;
+  background: rgba(253, 224, 71, 0.08);
+  border: 1px solid rgba(253, 224, 71, 0.26);
+  font-size: clamp(0.7rem, 1.35vh, 0.82rem);
+  font-weight: 500;
+  color: #fef3c7;
+  letter-spacing: 0.01em;
+}
+
+.wish-goal-star {
+  color: #fde047;
+  font-size: 10px;
+  flex-shrink: 0;
+  text-shadow: 0 0 8px rgba(253, 224, 71, 0.8);
+}
+
+.wish-card-footer {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(0.76rem, 1.48vh, 0.9rem);
+  line-height: 1.45;
+  color: rgba(254, 240, 138, 0.9);
+}
+
+@media (max-width: 860px) {
+  .mode-both .ny-wish-card-wrap {
+    bottom: 10px;
+    padding: 0 12px;
+  }
+  .mode-both .ny-wish-card {
+    padding: 10px 12px;
+    border-radius: 16px;
+    gap: 6px;
+  }
+  .mode-both .wish-card-heading {
+    font-size: 0.82rem;
+  }
+  .mode-both .wish-card-lead {
+    font-size: 0.68rem;
+  }
+  .mode-both .wish-goal-chip {
+    padding: 5px 6px;
+    font-size: 0.64rem;
+    border-radius: 9px;
+  }
+  .mode-both .wish-card-footer {
+    font-size: 0.66rem;
+  }
+}
+
+
+/* =====================================================================
+   LUXURY MULTILINGUAL WISHES CARD (Synced w/ Top Greeting, React Icons)
+   ===================================================================== */
+.lux-wish-card {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  padding: 4px clamp(12px, 2vw, 20px);
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(9px, 1.4vh, 13px);
+  overflow: visible;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.92), 0 0 18px rgba(5, 7, 18, 0.85);
+  animation: wishCardFade 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lux-wish-card::before {
+  display: none;
+}
+
+.lux-wish-card.is-rtl {
+  direction: rtl;
+  font-family: 'Noto Nastaliq Urdu', serif;
+}
+
+.lux-wish-lead {
+  font-family: var(--font-multi);
+  font-size: clamp(0.84rem, 1.65vh, 0.98rem);
+  font-weight: 500;
+  line-height: 1.52;
+  color: rgba(252, 250, 242, 0.94);
+  letter-spacing: 0.01em;
+}
+
+.lux-wish-card.is-rtl .lux-wish-lead {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  line-height: 1.9;
+}
+
+.lux-wish-divider {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(253, 224, 71, 0.28) 50%,
+    transparent 100%
+  );
+}
+
+.lux-wish-divider.subtle {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.12) 50%,
+    transparent 100%
+  );
+}
+
+.lux-goals-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.5vh, 14px) clamp(12px, 2vw, 22px);
+  text-align: left;
+  padding: 2px 4px;
+}
+
+.lux-wish-card.is-rtl .lux-goals-grid {
+  text-align: right;
+}
+
+.lux-goal-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.lux-goal-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(253, 224, 71, 0.18) 0%,
+    rgba(245, 158, 11, 0.08) 100%
+  );
+  border: 1px solid rgba(253, 224, 71, 0.34);
+  color: #fde047;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.18);
+}
+
+.lux-goal-text {
+  font-family: var(--font-multi);
+  font-size: clamp(0.75rem, 1.45vh, 0.86rem);
+  font-weight: 500;
+  line-height: 1.32;
+  color: rgba(254, 243, 199, 0.94);
+  word-break: break-word;
+}
+
+.lux-wish-card.is-rtl .lux-goal-text {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  line-height: 1.75;
+}
+
+.lux-wish-footer {
+  font-family: 'Playfair Display', var(--font-multi), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(0.78rem, 1.5vh, 0.92rem);
+  line-height: 1.5;
+  color: rgba(253, 230, 138, 0.9);
+}
+
+.lux-wish-card.is-rtl .lux-wish-footer {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  font-style: normal;
+  line-height: 1.85;
+}
+
+@keyframes wishCardFade {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@media (max-width: 860px) {
+  .mode-both .lux-wish-card {
+    padding: 10px 14px;
+    border-radius: 16px;
+    gap: 7px;
+  }
+  .mode-both .lux-wish-lead {
+    font-size: 0.7rem;
+    line-height: 1.35;
+  }
+  .mode-both .lux-goals-grid {
+    gap: 6px 10px;
+  }
+  .mode-both .lux-goal-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+  }
+  .mode-both .lux-goal-icon svg {
+    width: 12px;
+    height: 12px;
+  }
+  .mode-both .lux-goal-text {
+    font-size: 0.64rem;
+    line-height: 1.24;
+  }
+  .mode-both .lux-wish-footer {
+    font-size: 0.66rem;
+    line-height: 1.32;
+  }
 }

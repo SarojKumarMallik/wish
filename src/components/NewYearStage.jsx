@@ -1,16 +1,14 @@
-import React, { useEffect, useRef } from 'react';
-import { TIMELINE } from '../data/greetings';
+import React, { useEffect, useRef, useState } from 'react';
+import { Target, TrendingUp, HeartPulse, Camera } from 'lucide-react';
+import { GREETINGS_2027, TIMELINE } from '../data/greetings';
+import { LOCALIZED_WISHES } from '../data/localizedWishes';
 import { NewYearSceneRenderer } from '../engine/newYearScene';
 
+const GOAL_ICONS = [Target, TrendingUp, HeartPulse, Camera];
+
 /**
- * Right-side "Happy New Year 2027" Fireworks Show:
- * Faithfully mirrors the Python Pygame fireworks PDF:
- * - Twinkling stars on midnight sky
- * - Glowing 3 -> 2 -> 1 countdown (0s - 3.3s)
- * - Triple fireworks reveal + continuous rockets & ring bursts
- * - Glowing "Happy New Year" (white w/ pink halo) & "2027" (gold w/ amber halo)
- * - City skyline with twinkling windows
- * - Real-time mirrored water reflection below the horizon line
+ * Right-side "Happy New Year 2027" Fireworks Show + Synchronized Multilingual Wishes Card
+ * Uses crisp lucide-react icons (no star emojis) and switches language in exact sync with the top greeting.
  */
 export default function NewYearStage({
   time,
@@ -22,10 +20,10 @@ export default function NewYearStage({
   const canvasRef = useRef(null);
   const rendererRef = useRef(null);
   const playingRef = useRef(playing);
+  const [activeLang, setActiveLang] = useState(GREETINGS_2027[0]);
 
   playingRef.current = playing;
 
-  // Trigger extra fireworks when gift unwraps
   useEffect(() => {
     if (!burstSignal || !rendererRef.current) return;
     rendererRef.current.triggerBurst(0.5, 0.34, 120, 1.2);
@@ -33,7 +31,6 @@ export default function NewYearStage({
     setTimeout(() => rendererRef.current?.triggerBurst(0.72, 0.24, 90, 1.0), 340);
   }, [burstSignal]);
 
-  // Reset on replay
   useEffect(() => {
     if (time < 0.2 && rendererRef.current) {
       rendererRef.current.reset();
@@ -54,7 +51,6 @@ export default function NewYearStage({
       if (!parent) return;
       const w = Math.max(1, parent.clientWidth || 360);
       const h = Math.max(1, parent.clientHeight || 640);
-      // Keep 1x CSS pixels for super crisp & fast real-time water mirror copy
       canvas.width = w;
       canvas.height = h;
       canvas.style.width = `${w}px`;
@@ -76,9 +72,10 @@ export default function NewYearStage({
 
       const w = canvas.width || 360;
       const h = canvas.height || 640;
-      renderer.draw(ctx, w, h, 0, playingRef.current ? dt : 0.016, TIMELINE.TOTAL, {
-        showCountdown: !showOpening,
+      renderer.draw(ctx, w, h, 0, playingRef.current ? dt : 0, TIMELINE.TOTAL, {
+        showCountdown: false,
         showTitle: !showOpening,
+        onLanguageChange: (langObj) => setActiveLang(langObj),
       });
 
       rafId = requestAnimationFrame(loop);
@@ -92,9 +89,44 @@ export default function NewYearStage({
     };
   }, [onTick, showOpening]);
 
+  const wish = LOCALIZED_WISHES[activeLang.id] || LOCALIZED_WISHES[1];
+  const isRtl = Boolean(activeLang.rtl);
+
   return (
-    <div className="ny-stage ny-fireworks-stage" role="region" aria-label="Happy New Year 2027 Fireworks">
+    <div className="ny-stage ny-fireworks-stage" role="region" aria-label="Happy New Year 2027">
       <canvas ref={canvasRef} className="ny-canvas" />
+
+      {!showOpening && (
+        <div className="ny-wish-card-wrap">
+          <div
+            key={activeLang.id}
+            className={`lux-wish-card ${isRtl ? 'is-rtl' : ''}`}
+            lang={activeLang.lang}
+          >
+            <p className="lux-wish-lead">{wish.lead}</p>
+
+            <div className="lux-wish-divider" aria-hidden="true" />
+
+            <ul className="lux-goals-grid">
+              {wish.goals.map((label, idx) => {
+                const Icon = GOAL_ICONS[idx];
+                return (
+                  <li key={idx} className="lux-goal-item">
+                    <span className="lux-goal-icon" aria-hidden="true">
+                      <Icon size={14} strokeWidth={2} />
+                    </span>
+                    <span className="lux-goal-text">{label}</span>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <div className="lux-wish-divider subtle" aria-hidden="true" />
+
+            <p className="lux-wish-footer">{wish.footer}</p>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -232,6 +232,15 @@ export default function App() {
             </div>
 
             <button
+              className={`fab-btn ${!playing ? 'active' : ''}`}
+              onClick={handleTogglePlay}
+              title={playing ? 'Pause (Space)' : 'Play (Space)'}
+              aria-label={playing ? 'Pause' : 'Play'}
+            >
+              {playing ? <Pause size={15} /> : <Play size={15} fill="currentColor" />}
+            </button>
+
+            <button
               className={`fab-btn ${panelOpen ? 'active' : ''}`}
               onClick={() => setPanelOpen((o) => !o)}
               title="Portrait Studio Controls"

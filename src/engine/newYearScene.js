@@ -53,6 +53,7 @@ export class NewYearSceneRenderer {
     this.spawnTimer = 0;
     this.revealed = false;
     this.elapsed = 0;
+    this.lastLangId = -1;
 
     this.reflectCanvas = document.createElement('canvas');
     this.reflectCtx = this.reflectCanvas.getContext('2d');
@@ -117,6 +118,7 @@ export class NewYearSceneRenderer {
     this.spawnTimer = 0;
     this.revealed = false;
     this.elapsed = 0;
+    this.lastLangId = -1;
   }
 
   explode(x, y, color, count = 110, speed = 250, ring = false) {
@@ -183,7 +185,7 @@ export class NewYearSceneRenderer {
     this.explode(xNorm * W, yNorm * H, col, count, 250 * scale, Math.random() < 0.4);
   }
 
-  drawTitle(ctx, W, H, t) {
+  drawTitle(ctx, W, H, t, onLanguageChange) {
     const cx = W / 2;
     const cy = H * 0.37;
 
@@ -199,6 +201,11 @@ export class NewYearSceneRenderer {
     const floatY = (1 - fadeIn) * 10 - (1 - fadeOut) * 10;
     const current = GREETINGS_2027[idx];
 
+    if (onLanguageChange && current.id !== this.lastLangId) {
+      this.lastLangId = current.id;
+      onLanguageChange(current);
+    }
+
     // Subtle soft dark aura behind title so letters stay razor-sharp over fireworks
     const aura = ctx.createRadialGradient(cx, cy, 10, cx, cy, Math.min(W, H) * 0.38);
     aura.addColorStop(0, 'rgba(5, 7, 18, 0.58)');
@@ -211,21 +218,14 @@ export class NewYearSceneRenderer {
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
 
-    // 1. Delicate tracked eyebrow label showing the active Indian language
-    const eyebrowSize = Math.max(9, Math.round(Math.min(W * 0.022, H * 0.017)));
-    ctx.font = `600 ${eyebrowSize}px 'JetBrains Mono', monospace`;
-    ctx.fillStyle = 'rgba(254, 240, 138, 0.82)';
-    ctx.globalAlpha = langAlpha;
-    ctx.fillText(`—  ${current.language.toUpperCase()}  —`, cx, H * 0.22);
-
-    // 2. Active greeting in exact same luminous white & rose-gold halo style
+    // 1. Greeting in luminous white & rose-gold halo style (cycles through all 20 languages)
     const isEnglish = current.id === 1;
     const isRtl = Boolean(current.rtl);
     const baseSize = isEnglish
-      ? Math.round(Math.min(W * 0.095, H * 0.068))
+      ? Math.round(Math.min(W * 0.09, H * 0.062))
       : isRtl
-      ? Math.round(Math.min(W * 0.068, H * 0.052))
-      : Math.round(Math.min(W * 0.062, H * 0.048));
+      ? Math.round(Math.min(W * 0.064, H * 0.048))
+      : Math.round(Math.min(W * 0.058, H * 0.044));
     const fontFamily = isEnglish
       ? `'Great Vibes', Georgia, serif`
       : isRtl
@@ -238,7 +238,7 @@ export class NewYearSceneRenderer {
     ctx.font = `600 ${fontSize}px ${fontFamily}`;
     const measured = ctx.measureText(current.text).width;
     if (measured > maxW && measured > 0) {
-      fontSize = Math.max(18, Math.floor((fontSize * maxW) / measured));
+      fontSize = Math.max(16, Math.floor((fontSize * maxW) / measured));
       ctx.font = `600 ${fontSize}px ${fontFamily}`;
     }
 
@@ -247,13 +247,13 @@ export class NewYearSceneRenderer {
     ctx.shadowBlur = 24;
     ctx.globalAlpha = langAlpha;
     ctx.fillStyle = '#fffdf8';
-    ctx.fillText(current.text, cx, H * 0.3 + floatY);
+    ctx.fillText(current.text, cx, H * 0.215 + floatY);
     ctx.direction = 'ltr';
 
     // 3. Monumental "2027" with true metallic vertical gold gradient (unchanged)
-    const yrSize = Math.round(Math.min(W * 0.23, H * 0.165));
+    const yrSize = Math.round(Math.min(W * 0.2, H * 0.145));
     ctx.font = `800 ${yrSize}px 'Cinzel', 'Space Grotesk', Georgia, serif`;
-    const yrY = H * 0.44;
+    const yrY = H * 0.34;
     const grad = ctx.createLinearGradient(0, yrY - yrSize * 0.52, 0, yrY + yrSize * 0.52);
     grad.addColorStop(0.0, '#fffef4');
     grad.addColorStop(0.28, '#fef08a');
@@ -272,8 +272,8 @@ export class NewYearSceneRenderer {
     ctx.lineWidth = 1;
     ctx.strokeText('2027', cx, yrY);
 
-    // 4. Delicate gold hairline ornament below 2027 (unchanged)
-    const ornY = yrY + yrSize * 0.6;
+    // 4. Delicate gold hairline ornament below 2027
+    const ornY = yrY + yrSize * 0.56;
     const lineHalf = Math.min(130, W * 0.22);
     const lGrad = ctx.createLinearGradient(cx - lineHalf, ornY, cx + lineHalf, ornY);
     lGrad.addColorStop(0, 'rgba(253, 224, 71, 0)');
@@ -300,7 +300,7 @@ export class NewYearSceneRenderer {
       this.initScene(W, H);
     }
 
-    const safeDt = Math.min(0.05, Math.max(0.001, dt || 0.016));
+    const safeDt = dt === 0 ? 0 : Math.min(0.05, Math.max(0.001, dt || 0.016));
     this.elapsed += safeDt;
     const t = this.elapsed;
     const horizonY = Math.round(H * 0.72);
@@ -450,7 +450,7 @@ export class NewYearSceneRenderer {
 
     // 5. Refined Luxury Typography ("Happy New Year 2027")
     if (showTitle) {
-      this.drawTitle(ctx, W, H, t);
+      this.drawTitle(ctx, W, H, t, opts.onLanguageChange);
     }
 
     // 6. Distant misty city skyline silhouette (depth layer)
