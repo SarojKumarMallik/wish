@@ -1,5 +1,23 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Lock, ChevronsRight } from 'lucide-react';
 import { NewYearSceneRenderer } from '../engine/newYearScene';
+
+// Unlock target: New Year 2027 — 12:00 AM IST, 1 January 2027 (+05:30)
+const UNLOCK_AT_MS = new Date('2027-01-01T00:00:00+05:30').getTime();
+
+const splitCountdown = (ms) => {
+  const totalSec = Math.max(0, Math.ceil(ms / 1000));
+  const h = Math.floor(totalSec / 3600);
+  const m = Math.floor((totalSec % 3600) / 60);
+  const s = totalSec % 60;
+  const pad = (n) => String(n).padStart(2, '0');
+  return { h: pad(h), m: pad(m), s: pad(s) };
+};
+
+const formatCountdown = (ms) => {
+  const { h, m, s } = splitCountdown(ms);
+  return h !== '00' ? `${h}:${m}:${s}` : `${m}:${s}`;
+};
 
 const HangingLantern = ({ className, delay = '0s' }) => (
   <div className={`hanging-lantern ${className}`} style={{ animationDelay: delay }}>
@@ -104,6 +122,39 @@ export default function GiftIntroPage({ opening, onOpenGift }) {
   const canvasRef = useRef(null);
   const rendererRef = useRef(null);
   const burstDoneRef = useRef(false);
+  const [remainingMs, setRemainingMs] = useState(() =>
+    Math.max(0, UNLOCK_AT_MS - Date.now())
+  );
+  const [showWaitNotice, setShowWaitNotice] = useState(false);
+  const [nudge, setNudge] = useState(false);
+
+  const isLocked = remainingMs > 0;
+
+  useEffect(() => {
+    if (!isLocked) {
+      setShowWaitNotice(false);
+      return;
+    }
+    const id = setInterval(() => {
+      const left = Math.max(0, UNLOCK_AT_MS - Date.now());
+      setRemainingMs(left);
+      if (left <= 0) {
+        setShowWaitNotice(false);
+        clearInterval(id);
+      }
+    }, 250);
+    return () => clearInterval(id);
+  }, [isLocked]);
+
+  const handleTryOpen = () => {
+    if (isLocked) {
+      setShowWaitNotice(true);
+      setNudge(false);
+      requestAnimationFrame(() => setNudge(true));
+      return;
+    }
+    onOpenGift();
+  };
 
   // Trigger fireworks when user clicks "Open Your Gift"
   useEffect(() => {
@@ -221,13 +272,13 @@ export default function GiftIntroPage({ opening, onOpenGift }) {
 
         {/* Stepped golden pedestal + Red velvet gift box + swirling golden orbit */}
         <div
-          className="royal-gift-anchor"
-          onClick={onOpenGift}
+          className={`royal-gift-anchor ${nudge ? 'is-nudge' : ''}`}
+          onClick={handleTryOpen}
           role="button"
           tabIndex={0}
           aria-label="Unlock the Mystery"
           onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') onOpenGift();
+            if (e.key === 'Enter' || e.key === ' ') handleTryOpen();
           }}
         >
           {/* Horizontal tilted golden stardust swoosh wrapping cleanly around the gift */}
@@ -283,15 +334,55 @@ export default function GiftIntroPage({ opening, onOpenGift }) {
           </div>
         </div>
 
-        {/* Ornate dark-velvet & gold plaque button: "Open Your Gift" */}
+        {/* Ornate dark-velvet & gold plaque button: always clickable */}
         <button
           type="button"
-          className="royal-open-plaque"
-          onClick={onOpenGift}
+          className={`royal-open-plaque ${nudge ? 'is-nudge' : ''}`}
+          onClick={handleTryOpen}
         >
           <span className="plaque-glow" aria-hidden="true" />
           <span className="plaque-text">Unlock the Mystery</span>
         </button>
+
+        {/* Shown below the button when clicked before 12:00 AM, 1 Jan 2027 */}
+        {isLocked && showWaitNotice && (() => {
+          const { h, m, s } = splitCountdown(remainingMs);
+          return (
+            <div className="cd-lux-wrap cd-compact" role="status" aria-live="polite">
+              <div className="cd-lux-bar">
+                <div className="cd-lock-orb" aria-hidden="true">
+                  <Lock size={16} fill="currentColor" strokeWidth={2} />
+                </div>
+
+                <span className="cd-sep-line" aria-hidden="true" />
+
+                <div className="cd-digits-group">
+                  <div className="cd-unit">
+                    <div className="cd-tile">{h}</div>
+                    <span className="cd-unit-label">HRS</span>
+                  </div>
+                  <span className="cd-colon">:</span>
+                  <div className="cd-unit">
+                    <div className="cd-tile">{m}</div>
+                    <span className="cd-unit-label">MIN</span>
+                  </div>
+                  <span className="cd-colon">:</span>
+                  <div className="cd-unit">
+                    <div className="cd-tile">{s}</div>
+                    <span className="cd-unit-label">SEC</span>
+                  </div>
+                </div>
+
+                <span className="cd-sep-line" aria-hidden="true" />
+
+                <div className="cd-right-col">
+                  <span className="cd-remaining-label">REMAINING</span>
+                  <span className="cd-unlock-badge">TO UNLOCK</span>
+                </div>
+              </div>
+            </div>
+          );
+        })()}
       </div>
     </main>
   );

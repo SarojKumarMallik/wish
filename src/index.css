@@ -2839,3 +2839,355 @@ body,
     line-height: 1.32;
   }
 }
+
+
+/* Time-locked countdown state on first page (unlocks at 31-12-2026 5:49 PM IST) */
+.royal-gift-anchor.is-time-locked {
+  cursor: not-allowed;
+}
+
+.royal-open-plaque.is-time-locked {
+  cursor: not-allowed;
+  opacity: 0.92;
+  border-color: rgba(253, 224, 71, 0.55);
+}
+
+.royal-open-plaque.is-time-locked:hover {
+  transform: none;
+}
+
+.plaque-lock-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fde68a;
+}
+
+.plaque-countdown-text {
+  font-family: var(--font-mono);
+  font-size: clamp(0.95rem, 2.2vh, 1.25rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #fef08a;
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* Clickable wait notice below the Unlock button when clicked before target time */
+.plaque-wait-pill {
+  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(12, 10, 18, 0.84);
+  border: 1px solid rgba(253, 224, 71, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-family: var(--font-mono);
+  font-size: clamp(0.7rem, 1.5vh, 0.82rem);
+  color: #fef3c7;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+  font-variant-numeric: tabular-nums;
+  animation: fadeUp 0.25s ease-out;
+}
+
+.plaque-wait-pill svg {
+  color: #fde047;
+  flex-shrink: 0;
+}
+
+.plaque-wait-pill strong {
+  color: #fde047;
+  font-weight: 700;
+}
+
+.is-nudge {
+  animation: lockNudge 0.35s ease;
+}
+
+@keyframes lockNudge {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-3px); }
+}
+
+
+/* =====================================================================
+   LUXURY "THE COUNTDOWN BEGINS" BANNER
+   ===================================================================== */
+.cd-lux-wrap {
+  margin-top: clamp(14px, 2.2vh, 22px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(540px, 94vw);
+  animation: fadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cd-lux-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.cd-hdr-line {
+  flex: 1;
+  max-width: 72px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(253, 224, 71, 0.72));
+}
+
+.cd-hdr-line.right {
+  background: linear-gradient(90deg, rgba(253, 224, 71, 0.72), transparent);
+}
+
+.cd-hdr-star {
+  font-size: 9px;
+  color: #fde68a;
+  text-shadow: 0 0 8px rgba(253, 224, 71, 0.85);
+}
+
+.cd-hdr-text {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.1rem, 2.6vh, 1.55rem);
+  color: #f8f1dd;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.cd-hdr-script {
+  font-family: 'Great Vibes', Georgia, serif;
+  font-size: clamp(1.6rem, 3.8vh, 2.25rem);
+  line-height: 0.9;
+  background: linear-gradient(180deg, #fffdf2 0%, #fde047 55%, #d97706 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 2px 12px rgba(245, 158, 11, 0.6));
+  padding: 0 2px;
+}
+
+.cd-hdr-sub {
+  margin: 2px 0 10px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(0.72rem, 1.5vh, 0.88rem);
+  color: rgba(248, 241, 221, 0.82);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+}
+
+.cd-lux-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(8px, 1.8vw, 14px);
+  padding: clamp(10px, 1.5vh, 14px) clamp(12px, 2vw, 18px);
+  border-radius: 22px;
+  background: linear-gradient(
+    180deg,
+    rgba(22, 16, 10, 0.92) 0%,
+    rgba(8, 7, 10, 0.96) 100%
+  );
+  border: 1.8px solid rgba(253, 224, 71, 0.85);
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.72),
+    0 0 26px rgba(250, 204, 21, 0.34),
+    inset 0 1px 0 rgba(255, 253, 224, 0.55);
+}
+
+.cd-lock-orb {
+  width: clamp(38px, 5.5vh, 48px);
+  height: clamp(38px, 5.5vh, 48px);
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fde047;
+  border: 1px solid rgba(253, 224, 71, 0.48);
+  background: radial-gradient(circle, rgba(253, 224, 71, 0.16), rgba(0, 0, 0, 0.2));
+  filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.55));
+}
+
+.cd-sep-line {
+  width: 1px;
+  height: 44px;
+  background: linear-gradient(180deg, transparent, rgba(253, 224, 71, 0.55), transparent);
+  flex-shrink: 0;
+}
+
+.cd-digits-group {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(4px, 1vw, 8px);
+}
+
+.cd-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.cd-tile {
+  min-width: clamp(42px, 6.4vh, 58px);
+  padding: clamp(5px, 0.8vh, 8px) clamp(6px, 1vw, 10px);
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(26, 20, 12, 0.96), rgba(10, 8, 6, 0.98));
+  border: 1px solid rgba(253, 224, 71, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 246, 201, 0.22);
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 3.1vh, 1.85rem);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  background-image: linear-gradient(180deg, #fffdf2 0%, #fde047 60%, #d97706 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+}
+
+.cd-unit-label {
+  font-family: var(--font-mono);
+  font-size: clamp(7px, 1vh, 9px);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: rgba(248, 241, 221, 0.72);
+}
+
+.cd-colon {
+  font-size: clamp(1.2rem, 2.8vh, 1.7rem);
+  font-weight: 700;
+  color: #fde047;
+  line-height: 1.2;
+  margin-top: 2px;
+}
+
+.cd-right-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.cd-remaining-label {
+  font-family: var(--font-mono);
+  font-size: clamp(8.5px, 1.2vh, 11px);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: #f8fafc;
+}
+
+.cd-unlock-badge-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cd-unlock-badge {
+  padding: 5px 12px;
+  border-radius: 5px;
+  transform: skewX(-12deg);
+  background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+  color: #1c1204;
+  font-family: var(--font-display);
+  font-size: clamp(9.5px, 1.3vh, 12px);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.45);
+}
+
+.cd-chevrons {
+  color: #fde047;
+  filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.7));
+}
+
+@media (max-width: 560px) {
+  .cd-lux-bar {
+    padding: 9px 10px;
+    gap: 6px;
+    border-radius: 16px;
+  }
+  .cd-lock-orb {
+    width: 30px;
+    height: 30px;
+  }
+  .cd-lock-orb svg {
+    width: 14px;
+    height: 14px;
+  }
+  .cd-sep-line {
+    height: 32px;
+  }
+  .cd-tile {
+    min-width: 34px;
+    font-size: 1.05rem;
+    padding: 4px 5px;
+  }
+  .cd-unlock-badge {
+    padding: 4px 7px;
+    font-size: 8.5px;
+  }
+  .cd-chevrons {
+    display: none;
+  }
+}
+
+
+/* Compact fit so countdown bar stays cleanly inside the golden circular arch */
+.cd-lux-wrap.cd-compact {
+  margin-top: 12px;
+  width: min(370px, 78vw);
+}
+
+.cd-compact .cd-lux-bar {
+  padding: 8px 12px;
+  gap: 8px;
+  border-radius: 18px;
+}
+
+.cd-compact .cd-lock-orb {
+  width: 32px;
+  height: 32px;
+}
+
+.cd-compact .cd-sep-line {
+  height: 32px;
+}
+
+.cd-compact .cd-tile {
+  min-width: 36px;
+  padding: 4px 6px;
+  font-size: 1.15rem;
+  border-radius: 8px;
+}
+
+.cd-compact .cd-colon {
+  font-size: 1.1rem;
+}
+
+.cd-compact .cd-unit-label {
+  font-size: 7px;
+  letter-spacing: 0.12em;
+}
+
+.cd-compact .cd-remaining-label {
+  font-size: 8px;
+  letter-spacing: 0.16em;
+}
+
+.cd-compact .cd-unlock-badge {
+  padding: 3px 8px;
+  font-size: 8.5px;
+}
